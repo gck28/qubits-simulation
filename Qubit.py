@@ -16,14 +16,23 @@ class Qubit:
         probs = np.abs(self.state) ** 2
         outcome = np.random.choice([0, 1], p=probs)
         # collapse the state
-        self.state = np.array([1, 0], dtype=complex) if outcome == 0 else np.array([0, 1], dtype=complex)
-        return outcome
+        if outcome == 0:
+            self.state = np.array([1, 0], dtype=complex)
+        else:
+            self.state = np.array([0, 1], dtype=complex)        
+            return outcome
 
     def __repr__(self):
         a, b = self.state
         return f"({a:.3f})|0> + ({b:.3f})|1>"
 
+    def Hadamard(self):
+        H = (1/np.sqrt(2) * np.array([1, 1], [1, -1]))
 
-qubit = Qubit(1, 0)
+        self.apply_gate(H)
 
-print(qubit.measure())
+
+qubit = Qubit(0, )
+print(qubit.measure)
+qubit.Hadamard
+print(qubit.Hadamard)
